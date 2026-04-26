@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Map 40101 หน่วย 1–7 | มสธ.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&family=Noto+Serif+Thai:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f;--surface:#0f1623;--card:#151e2e;--card2:#1a2540;
+  --gold:#f0c040;--gold2:#fde68a;
+  --red:#ef4444;--blue:#3b82f6;--green:#22c55e;
+  --purple:#a855f7;--orange:#f97316;--teal:#14b8a6;
+  --yellow:#eab308;--pink:#ec4899;--cyan:#06b6d4;--indigo:#6366f1;
+  --border:#1e2d42;--text:#e2e8f0;--dim:#64748b;--dim2:#94a3b8;
+  --u1:var(--gold);--u2:var(--purple);--u3:var(--blue);--u4:var(--green);
+  --u5:var(--orange);--u6:var(--teal);--u7:var(--red);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Sarabun',sans-serif;font-size:15px;line-height:1.6}
+h1,h2,h3,h4{font-family:'Noto Serif Thai',serif}
+
+/* HEADER */
+.header{text-align:center;padding:36px 20px 20px;background:linear-gradient(180deg,#0f1b2d 0%,var(--bg) 100%)}
+.badge{display:inline-block;padding:4px 16px;border:1px solid var(--gold);color:var(--gold);border-radius:20px;font-size:.8rem;margin-bottom:12px;background:rgba(240,192,64,.08)}
+.header h1{font-size:clamp(1.4rem,4vw,2.2rem);color:var(--text);margin-bottom:6px}
+.header .sub{color:var(--dim2);font-size:.9rem}
+
+/* UNIT PILLS */
+.unit-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.up{padding:5px 14px;border-radius:20px;border:1.5px solid;font-size:.8rem;cursor:pointer;transition:all .2s;white-space:nowrap;font-weight:600}
+.up:hover,.up.active{filter:brightness(1.3)}
+.up[data-u="all"]{border-color:var(--gold);color:var(--gold);background:rgba(240,192,64,.12)}
+.up[data-u="1"]{border-color:var(--u1);color:var(--u1)}
+.up[data-u="2"]{border-color:var(--u2);color:var(--u2)}
+.up[data-u="3"]{border-color:var(--u3);color:var(--u3)}
+.up[data-u="4"]{border-color:var(--u4);color:var(--u4)}
+.up[data-u="5"]{border-color:var(--u5);color:var(--u5)}
+.up[data-u="6"]{border-color:var(--u6);color:var(--u6)}
+.up[data-u="7"]{border-color:var(--u7);color:var(--u7)}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+
+/* OVERVIEW GRID */
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:32px}
+.ov-card{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:16px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ov-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ov-top{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid;margin-bottom:12px}
+.ov-icon{font-size:1.8rem;min-width:40px;text-align:center}
+.ov-unit{font-size:.7rem;color:var(--dim2)}
+.ov-name{font-size:1rem;font-weight:700;margin-bottom:2px}
+.ov-sub{font-size:.78rem;color:var(--dim2)}
+.ov-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ov-tag{font-size:.72rem;padding:3px 10px;border-radius:12px;border:1px solid}
+
+/* UNIT SECTIONS */
+.unit-section{display:none}
+.unit-section.show{display:block}
+.unit-header{display:flex;align-items:center;gap:14px;padding:20px;background:var(--card);border-radius:12px;margin-bottom:20px;border-left:4px solid}
+.unit-icon{font-size:2.2rem}
+.unit-title{font-size:1.3rem;font-weight:700;margin-bottom:4px}
+.unit-desc{font-size:.85rem;color:var(--dim2)}
+
+/* CONCEPT CARDS */
+.concepts{display:grid;gap:12px}
+.cc{background:var(--card);border-radius:10px;border:1px solid var(--border);overflow:hidden}
+.cc-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;transition:background .2s;user-select:none}
+.cc-head:hover{background:var(--card2)}
+.cc-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;font-size:.75rem;font-weight:700;flex-shrink:0}
+.cc-title{font-size:.95rem;font-weight:600;flex:1}
+.cc-sub{font-size:.75rem;color:var(--dim2);margin-top:2px}
+.cc-chev{margin-left:auto;font-size:.85rem;color:var(--dim);transition:transform .3s;flex-shrink:0}
+.cc-body{display:none;padding:16px;border-top:1px solid var(--border);font-size:.88rem}
+.cc-body.open{display:block}
+.cc-body p{margin-bottom:10px;color:var(--dim2)}
+.cc-body ul{padding-left:18px;margin-bottom:10px}
+.cc-body ul li{margin-bottom:5px}
+.cc-body ol{padding-left:18px;margin-bottom:10px}
+.cc-body ol li{margin-bottom:5px}
+.cc-body strong{color:var(--text)}
+
+.detail-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.83rem}
+.detail-table th{padding:8px 10px;border:1px solid var(--border);background:var(--card2);text-align:left;font-size:.8rem}
+.detail-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top}
+
+.highlight-box{background:rgba(240,192,64,.07);border:1px solid rgba(240,192,64,.25);border-radius:8px;padding:12px 14px;margin:10px 0}
+.highlight-box.blue{background:rgba(59,130,246,.07);border-color:rgba(59,130,246,.25)}
+.highlight-box.green{background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.25)}
+.highlight-box.purple{background:rgba(168,85,247,.07);border-color:rgba(168,85,247,.25)}
+.highlight-box.orange{background:rgba(249,115,22,.07);border-color:rgba(249,115,22,.25)}
+.highlight-box.teal{background:rgba(20,184,166,.07);border-color:rgba(20,184,166,.25)}
+.highlight-box.red{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.25)}
+
+.step-list{counter-reset:step;padding:0;list-style:none}
+.step-list li{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.step-list li::before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:50%;background:rgba(240,192,64,.2);color:var(--gold);font-size:.75rem;font-weight:700;margin-top:1px}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pill{font-size:.72rem;padding:3px 10px;border-radius:12px;border:1px solid;font-weight:600}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 18px 14px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:1}
+.modal-badge{display:inline-block;padding:3px 12px;border-radius:16px;font-size:.75rem;font-weight:700;margin-bottom:6px}
+.modal-title{font-size:1.05rem;font-weight:700;margin-bottom:3px}
+.modal-sub{font-size:.78rem;color:var(--dim2)}
+.modal-close{background:rgba(255,255,255,.08);border:none;color:var(--text);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.9rem;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.modal-body{padding:16px}
+.modal-sec{margin-bottom:14px;padding:12px;border-radius:8px}
+.law-box{background:rgba(240,192,64,.06);border:1px solid rgba(240,192,64,.2)}
+.elem-box{background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.2)}
+.result-box{background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.2)}
+.modal-sec-title{font-size:.78rem;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.law-text{font-size:.83rem;line-height:1.7;color:var(--dim2);white-space:pre-line}
+.modal-sec ol,.modal-sec ul{padding-left:16px;font-size:.83rem;color:var(--dim2)}
+.modal-sec li{margin-bottom:4px}
+.formula-note{margin-top:8px;padding:8px 10px;background:rgba(240,192,64,.1);border-radius:6px;font-size:.8rem;color:var(--gold2)}
+.r-pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.78rem;font-weight:700;margin-right:6px;margin-bottom:4px}
+.r-pill.r-gold{background:rgba(240,192,64,.2);color:var(--gold)}
+.r-pill.r-blue{background:rgba(59,130,246,.2);color:var(--blue)}
+.r-pill.r-green{background:rgba(34,197,94,.2);color:var(--green)}
+.r-pill.r-purple{background:rgba(168,85,247,.2);color:var(--purple)}
+.r-pill.r-orange{background:rgba(249,115,22,.2);color:var(--orange)}
+.r-pill.r-teal{background:rgba(20,184,166,.2);color:var(--teal)}
+.r-pill.r-red{background:rgba(239,68,68,.2);color:var(--red)}
+.result-note{font-size:.83rem;color:var(--dim2);line-height:1.6}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .ov-grid{grid-template-columns:1fr}
+  .unit-pills{gap:6px}
+  .up{font-size:.72rem;padding:4px 10px}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">40101 · ความรู้เบื้องต้นเกี่ยวกับกฎหมายทั่วไป · มสธ.</div>
+  <h1>⚖️ Mind Map ภาพรวมครึ่งเทอม</h1>
+  <p class="sub">หน่วยที่ 1–7 · สรุปเนื้อหาแบบ Interactive</p>
+  <p class="sub">จัดทำโดย <strong style="color:var(--gold2)">จิราเมธ โปติ๊บ</strong> รหัส 6840030xxx &nbsp;|&nbsp; <span style="color:var(--dim2)">v0.0.0.1</span></p>
+</div>
+
+<div class="unit-pills">
+  <div class="up active" data-u="all" onclick="showUnit('all')">🗺️ ภาพรวม</div>
+  <div class="up" data-u="1" onclick="showUnit('1')">📖 หน่วย 1</div>
+  <div class="up" data-u="2" onclick="showUnit('2')">🧠 หน่วย 2</div>
+  <div class="up" data-u="3" onclick="showUnit('3')">📚 หน่วย 3</div>
+  <div class="up" data-u="4" onclick="showUnit('4')">⚙️ หน่วย 4</div>
+  <div class="up" data-u="5" onclick="showUnit('5')">🔍 หน่วย 5</div>
+  <div class="up" data-u="6" onclick="showUnit('6')">💡 หน่วย 6</div>
+  <div class="up" data-u="7" onclick="showUnit('7')">⚖️ หน่วย 7</div>
+</div>
+
+<div class="main">
+
+<!-- ===== OVERVIEW ===== -->
+<div class="unit-section show" id="sec-all">
+  <div class="ov-grid">
+
+    <div class="ov-card" onclick="showUnit('1')">
+      <div class="ov-top" style="border-color:rgba(240,192,64,.3)">
+        <div class="ov-icon">📖</div>
+        <div>
+          <div class="ov-unit">หน่วยที่ 1</div>
+          <div class="ov-name" style="color:var(--gold)">ความหมายและลักษณะของกฎหมาย</div>
+          <div class="ov-sub">ลักษณะ 7 ประการ · วิวัฒนาการ · กฎหมายไทย</div>
+        </div>
+      </div>
+      <div class="ov-tags">
+        <span class="ov-tag" style="border-color:rgba(240,192,64,.4);color:var(--gold)">ลักษณะกฎหมาย 7 ข้อ</span>
+        <span class="ov-tag" style="border-color:rgba(240,192,64,.4);color:var(--gold)">ซีวิลลอว์ vs คอมมอนลอว์</span>
+        <span class="ov-tag" style="border-color:rgba(240,192,64,.4);color:var(--gold)">กฎหมายตราสามดวง</span>
+      </div>
+    </div>
+
+    <div class="ov-card" onclick="showUnit('2')">
+      <div class="ov-top" style="border-color:rgba(168,85,247,.3)">
+        <div class="ov-icon">🧠</div>
+        <div>
+          <div class="ov-unit">หน่วยที่ 2</div>
+          <div class="ov-name" style="color:var(--purple)">นิติปรัชญาและสำนักความคิด</div>
+          <div class="ov-sub">4 สำนัก · แนวคิดร่วมสมัย · สิทธิมนุษยชน</div>
+        </div>
+      </div>
+      <div class="ov-tags">
+        <span class="ov-tag" style="border-color:rgba(168,85,247,.4);color:var(--purple)">กฎหมายธรรมชาติ</span>
+        <span class="ov-tag" style="border-color:rgba(168,85,247,.4);color:var(--purple)">นิติปฏิฐานนิยม</span>
+        <span class="ov-tag" style="border-color:rgba(168,85,247,.4);color:var(--purple)">สิทธิสิ่งแวดล้อม</span>
+      </div>
+    </div>
+
+    <div class="ov-card" onclick="showUnit('3')">
+      <div class="ov-top" style="border-color:rgba(59,130,246,.3)">
+        <div class="ov-icon">📚</div>
+        <div>
+          <div class="ov-unit">หน่วยที่ 3</div>
+          <div class="ov-name" style="color:var(--blue)">ที่มาและลำดับศักดิ์กฎหมาย</div>
+          <div class="ov-sub">แหล่งที่มา 11 ข้อ · Kelsen · ประเภทกฎหมาย</div>
+        </div>
+      </div>
+      <div class="ov-tags">
+        <span class="ov-tag" style="border-color:rgba(59,130,246,.4);color:var(--blue)">ลำดับศักดิ์กฎหมาย</span>
+        <span class="ov-tag" style="border-color:rgba(59,130,246,.4);color:var(--blue)">สารบัญญัติ/วิธีสบัญญัติ</span>
+        <span class="ov-tag" style="border-color:rgba(59,130,246,.4);color:var(--blue)">มหาชน/เอกชน</span>
+      </div>
+    </div>
+
+    <div class="ov-card" onclick="showUnit('4')">
+      <div class="ov-top" style="border-color:rgba(34,197,94,.3)">
+        <div class="ov-icon">⚙️</div>
+        <div>
+          <div class="ov-unit">หน่วยที่ 4</div>
+          <div class="ov-name" style="color:var(--green)">การร่าง บัญญัติ บังคับใช้ ยกเลิก</div>
+          <div class="ov-sub">หลักนิติธรรม · Thornton 5 ขั้น · ยกเลิก 4 วิธี</div>
+        </div>
+      </div>
+      <div class="ov-tags">
+        <span class="ov-tag" style="border-color:rgba(34,197,94,.4);color:var(--green)">การร่างกฎหมาย</span>
+        <span class="ov-tag" style="border-color:rgba(34,197,94,.4);color:var(--green)">หลักนิติธรรม 5 ข้อ</span>
+        <span class="ov-tag" style="border-color:rgba(34,197,94,.4);color:var(--green)">ยกเลิกกฎหมาย</span>
+      </div>
+    </div>
+
+    <div class="ov-card" onclick="showUnit('5')">
+      <div class="ov-top" style="border-color:rgba(249,115,22,.3)">
+        <div class="ov-icon">🔍</div>
+        <div>
+          <div class="ov-unit">หน่วยที่ 5</div>
+          <div class="ov-name" style="color:var(--orange)">การใช้ ตีความ อุดช่องว่างกฎหมาย</div>
+          <div class="ov-sub">4 ขั้นตอน · ตัวอักษร/เจตนารมณ์ · อุดช่องว่าง 3 วิธี</div>
+        </div>
+      </div>
+      <div class="ov-tags">
+        <span class="ov-tag" style="border-color:rgba(249,115,22,.4);color:var(--orange)">นิติวิธี</span>
+        <span class="ov-tag" style="border-color:rgba(249,115,22,.4);color:var(--orange)">การตีความกฎหมาย</span>
+        <span class="ov-tag" style="border-color:rgba(249,115,22,.4);color:var(--orange)">อุดช่องว่าง</span>
+      </div>
+    </div>
+
+    <div class="ov-card" onclick="showUnit('6')">
+      <div class="ov-top" style="border-color:rgba(20,184,166,.3)">
+        <div class="ov-icon">💡</div>
+        <div>
+          <div class="ov-unit">หน่วยที่ 6</div>
+          <div class="ov-name" style="color:var(--teal)">การใช้เหตุผลทางกฎหมาย</div>
+          <div class="ov-sub">เหตุผลบัญญัติกฎหมาย · ต่อสู้คดี · 3 วิธีตรรกศาสตร์</div>
+        </div>
+      </div>
+      <div class="ov-tags">
+        <span class="ov-tag" style="border-color:rgba(20,184,166,.4);color:var(--teal)">นิรนัย</span>
+        <span class="ov-tag" style="border-color:rgba(20,184,166,.4);color:var(--teal)">อุปนัย</span>
+        <span class="ov-tag" style="border-color:rgba(20,184,166,.4);color:var(--teal)">เทียบเคียง</span>
+      </div>
+    </div>
+
+    <div class="ov-card" onclick="showUnit('7')">
+      <div class="ov-top" style="border-color:rgba(239,68,68,.3)">
+        <div class="ov-icon">⚖️</div>
+        <div>
+          <div class="ov-unit">หน่วยที่ 7</div>
+          <div class="ov-name" style="color:var(--red)">กระบวนการยุติธรรม</div>
+          <div class="ov-sub">กระแสหลัก · ADR · แพ่ง/อาญา/ปกครอง</div>
+        </div>
+      </div>
+      <div class="ov-tags">
+        <span class="ov-tag" style="border-color:rgba(239,68,68,.4);color:var(--red)">กระแสหลัก/ทางเลือก</span>
+        <span class="ov-tag" style="border-color:rgba(239,68,68,.4);color:var(--red)">ADR 3 รูปแบบ</span>
+        <span class="ov-tag" style="border-color:rgba(239,68,68,.4);color:var(--red)">ศาลปกครอง</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUICK SUMMARY TABLE -->
+  <div style="background:var(--card);border-radius:12px;border:1px solid var(--border);overflow:auto">
+    <div style="padding:14px 16px;border-bottom:1px solid var(--border)">
+      <strong style="color:var(--gold)">📋 ตารางสรุปภาพรวมทั้ง 7 หน่วย</strong>
+    </div>
+    <table class="detail-table" style="margin:0">
+      <thead>
+        <tr>
+          <th style="color:var(--gold)">หน่วย</th>
+          <th>หัวข้อหลัก</th>
+          <th>แนวคิดสำคัญ</th>
+          <th>สูตรจำ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--u1)">1</strong></td>
+          <td>ความหมาย/ลักษณะกฎหมาย</td>
+          <td>ลักษณะ 7 ประการ, ซีวิลลอว์ vs คอมมอนลอว์</td>
+          <td style="font-size:.78rem;color:var(--dim2)">"กฎ-รัฐ-บังคับ-โทษ-ทางการ-ระบบ-กลาง"</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--u2)">2</strong></td>
+          <td>นิติปรัชญา 4 สำนัก</td>
+          <td>ธรรมชาติ, ปฏิฐาน, ประวัติศาสตร์, สังคมวิทยา</td>
+          <td style="font-size:.78rem;color:var(--dim2)">"ธ-ป-ป-ส" (ธรรมชาติ ปฏิฐาน ประวัติ สังคม)</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--u3)">3</strong></td>
+          <td>ที่มา/ลำดับศักดิ์กฎหมาย</td>
+          <td>11 แหล่งที่มา, Kelsen pyramid, 3 ประเภท</td>
+          <td style="font-size:.78rem;color:var(--dim2)">"รัฐธรรมนูญ→พ.ร.บ.→พ.ร.ก.→กฤษฎีกา→กฎกระทรวง"</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--u4)">4</strong></td>
+          <td>วงจรชีวิตกฎหมาย</td>
+          <td>ร่าง→บัญญัติ→บังคับใช้→ยกเลิก</td>
+          <td style="font-size:.78rem;color:var(--dim2)">"ร่าง-บัญ-บัง-ยก" (4 ขั้น)</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--u5)">5</strong></td>
+          <td>นิติวิธี</td>
+          <td>ใช้กฎหมาย 4 ขั้น, ตีความ 2 หลัก, อุดช่องว่าง 3 วิธี</td>
+          <td style="font-size:.78rem;color:var(--dim2)">"ค้นหา-ค้นหาข้อเท็จ-ปรับ-สรุป"</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--u6)">6</strong></td>
+          <td>เหตุผลทางกฎหมาย</td>
+          <td>นิรนัย (Civil Law), อุปนัย (Common Law), เทียบเคียง</td>
+          <td style="font-size:.78rem;color:var(--dim2)">"นิร=Civil / อุป=Common / เทียบ=อุดช่องว่าง"</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--u7)">7</strong></td>
+          <td>กระบวนการยุติธรรม</td>
+          <td>กระแสหลัก + ADR, แพ่ง/อาญา/ปกครอง</td>
+          <td style="font-size:.78rem;color:var(--dim2)">"ตำรวจ→อัยการ→ศาล→ราชทัณฑ์"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== UNIT 1 ===== -->
+<div class="unit-section" id="sec-1">
+  <div class="unit-header" style="border-color:var(--u1)">
+    <div class="unit-icon">📖</div>
+    <div>
+      <div class="unit-title" style="color:var(--u1)">หน่วยที่ 1 — ความหมายและลักษณะของกฎหมาย</div>
+      <div class="unit-desc">แนวคิดที่ 1: ความหมายกฎหมาย · แนวคิดที่ 2: วิวัฒนาการระบบกฎหมายโลก · แนวคิดที่ 3: กฎหมายไทย</div>
+    </div>
+  </div>
+  <div class="concepts">
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(240,192,64,.15);color:var(--gold)">1.1</span>
+        <div>
+          <div class="cc-title">ความหมายของกฎหมาย (Definition of Law)</div>
+          <div class="cc-sub">4 แนวคิดนิยาม · กฎเกณฑ์ที่รัฐบัญญัติ มีสภาพบังคับ</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box">
+          <strong style="color:var(--gold)">นิยามสรุป:</strong> กฎหมาย = ระบบกฎเกณฑ์/ข้อบังคับที่ใช้จัดระเบียบความสัมพันธ์ในรัฐ เพื่อสร้างความยุติธรรม ความสงบ และประโยชน์ส่วนรวม <strong>โดยมีสภาพบังคับจากรัฐ</strong>
+        </div>
+        <p><strong>4 แนวคิดนิยามกฎหมาย:</strong></p>
+        <table class="detail-table">
+          <thead><tr><th>แนวคิด</th><th>หลักคิด</th><th>นักคิดสำคัญ</th></tr></thead>
+          <tbody>
+            <tr><td>คลาสสิก (กรีก-โรมัน)</td><td>กฎหมายอยู่บนพื้นฐานธรรมชาติและเหตุผล</td><td>อริสโตเติล, ซิเซโร</td></tr>
+            <tr><td>กฎหมายบ้านเมือง (Legal Positivism)</td><td>กฎหมายคือคำสั่งรัฐ ไม่ต้องยึดศีลธรรม</td><td>Austin, Kelsen</td></tr>
+            <tr><td>สังคมวิทยากฎหมาย</td><td>กฎหมายเป็น "เครื่องมือทางสังคม" จัดสรรผลประโยชน์</td><td>Roscoe Pound</td></tr>
+            <tr><td>แนวคิดไทย</td><td>ผสมธรรมศาสตร์ + ระบบตะวันตก + รัฐธรรมนูญ</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(240,192,64,.15);color:var(--gold)">1.2</span>
+        <div>
+          <div class="cc-title">ลักษณะของกฎหมาย 7 ประการ</div>
+          <div class="cc-sub">สูตรจำ: "กฎ-รัฐ-บัง-โทษ-การ-ระ-กลาง"</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box">
+          <strong style="color:var(--gold)">สูตรจำ 7 ประการ:</strong> <span style="color:var(--gold2)">กฎ-รัฐ-บัง-โทษ-การ-ระ-กลาง</span>
+        </div>
+        <ol class="step-list">
+          <li><strong>กฎ</strong>เกณฑ์ทั่วไป (General Rule) — ไม่เจาะจงบุคคล มีความเป็นนามธรรม</li>
+          <li>มีแหล่งกำเนิดจาก<strong>รัฐ</strong> (State-Originated) — ต้องผ่านการตราหรือรับรองโดยรัฐ</li>
+          <li>มีผล<strong>บัง</strong>คับใช้ได้จริง (Enforceable) — ศาล ตำรวจ เจ้าพนักงาน</li>
+          <li>มีบทลงโทษ/<strong>โทษ</strong>ทางกฎหมาย (Legal Consequences) — อาญา แพ่ง ปกครอง</li>
+          <li>มีความเป็น<strong>การ</strong>ทางการ (Formality) — ราชกิจจานุเบกษา กระบวนการรัฐสภา</li>
+          <li>มีลักษณะเป็น<strong>ระ</strong>บบ (Systematic) — ลำดับชั้น รัฐธรรมนูญ→กฎหมายลำดับรอง</li>
+          <li>มีความเป็น<strong>กลาง</strong>และถาวร (Neutrality &amp; Permanence) — ไม่เลือกปฏิบัติ มีเสถียรภาพ</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(240,192,64,.15);color:var(--gold)">1.3</span>
+        <div>
+          <div class="cc-title">วิวัฒนาการระบบกฎหมายโลก</div>
+          <div class="cc-sub">เมโสโปเตเมีย → โรมัน → ซีวิลลอว์ vs คอมมอนลอว์</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <table class="detail-table">
+          <thead><tr><th>ระบบ</th><th>ต้นกำเนิด</th><th>ลักษณะเด่น</th><th>ประเทศ</th></tr></thead>
+          <tbody>
+            <tr><td><strong style="color:var(--gold)">Civil Law</strong> (ซีวิลลอว์)</td><td>กฎหมายโรมัน → Corpus Juris Civilis ของจัสติเนียน</td><td>ประมวลกฎหมายลายลักษณ์อักษร, ผู้พิพากษาใช้ตีความ</td><td>ฝรั่งเศส, เยอรมัน, <strong>ไทย</strong></td></tr>
+            <tr><td><strong style="color:var(--blue)">Common Law</strong> (คอมมอนลอว์)</td><td>จารีตศาลอังกฤษ, หลัก Precedent (Stare Decisis)</td><td>คำพิพากษาก่อน = กฎหมาย (Binding Precedent)</td><td>อังกฤษ, สหรัฐฯ, ออสเตรเลีย</td></tr>
+            <tr><td>กฎหมายอิสลาม (Sharia)</td><td>อัลกุรอาน, ซุนนะห์, อิจญ์มาอ์, กิยาส</td><td>ครอบคลุมทั้งศีลธรรมและกิจการสาธารณะ</td><td>ซาอุฯ, อิหร่าน</td></tr>
+          </tbody>
+        </table>
+        <div class="highlight-box">
+          <strong>Corpus Juris Civilis ของจัสติเนียน 4 ส่วน:</strong> Codex + Digest + Institutes + Novellae
+        </div>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(240,192,64,.15);color:var(--gold)">1.4</span>
+        <div>
+          <div class="cc-title">วิวัฒนาการกฎหมายไทย</div>
+          <div class="cc-sub">จารีต → ตราสามดวง → ปฏิรูป ร.5 → รัฐธรรมนูญ 2475</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <ol class="step-list">
+          <li><strong>ยุคจารีต</strong> — กฎหมายพระธรรมศาสตร์ ผสานศาสนา ไม่เป็นลายลักษณ์อักษร</li>
+          <li><strong>กฎหมายตราสามดวง (พ.ศ. 2355)</strong> — รัชกาลที่ 1 รวบรวมกฎหมายครั้งแรก ความสำคัญ 6 ประการ</li>
+          <li><strong>ปฏิรูปยุค ร.5</strong> — ตั้งกระทรวงยุติธรรม (2434), โรงเรียนกฎหมาย (2440), ประมวลกฎหมายอาญา ร.ศ. 127</li>
+          <li><strong>รัฐธรรมนูญ 2475</strong> — ซีวิลลอว์ + บริบทสังคมไทย, รัฐธรรมนูญเป็นกฎหมายสูงสุด</li>
+        </ol>
+        <div class="highlight-box">
+          <strong style="color:var(--gold)">ความสำคัญตราสามดวง 6 ข้อ:</strong> ลายลักษณ์อักษรครั้งแรก · รวมศูนย์อำนาจ · สะท้อนธรรมราชา · ครอบคลุมหลายด้าน · รากฐานกฎหมายไทย · เครื่องมือรวมศูนย์
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 2 ===== -->
+<div class="unit-section" id="sec-2">
+  <div class="unit-header" style="border-color:var(--u2)">
+    <div class="unit-icon">🧠</div>
+    <div>
+      <div class="unit-title" style="color:var(--u2)">หน่วยที่ 2 — นิติปรัชญาและสำนักความคิดทางกฎหมาย</div>
+      <div class="unit-desc">4 สำนักหลัก · แนวคิดร่วมสมัย · สิทธิมนุษยชนกับสิ่งแวดล้อม</div>
+    </div>
+  </div>
+  <div class="concepts">
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(168,85,247,.15);color:var(--purple)">2.1</span>
+        <div>
+          <div class="cc-title">นิติปรัชญา (Jurisprudence) คืออะไร</div>
+          <div class="cc-sub">การศึกษากฎหมายในลักษณะทั้งมวล · รากฐานนิติศาสตร์</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box purple">
+          <strong style="color:var(--purple)">นิยาม:</strong> นิติปรัชญา = การศึกษาตรึกตรองเกี่ยวกับกฎหมายในลักษณะทั้งมวล (As a Whole) ในทางนามธรรมชั้นสูง เพื่อค้นหาว่า "กฎหมายแท้ๆ คืออะไร"
+        </div>
+        <p><strong>ทำไมต้องเรียน?</strong></p>
+        <ul>
+          <li>เข้าใจธรรมชาติ (Nature) และที่มาของกฎหมาย</li>
+          <li>ตรวจสอบความชอบธรรมของกฎหมาย</li>
+          <li>วิเคราะห์และประเมินระบบกฎหมายได้ลึกซึ้ง</li>
+          <li>นำกฎหมายไปใช้อย่างถูกต้องตามคุณค่าที่ควรจะเป็น</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(168,85,247,.15);color:var(--purple)">2.2</span>
+        <div>
+          <div class="cc-title">4 สำนักความคิดหลักทางกฎหมาย</div>
+          <div class="cc-sub">สูตรจำ: "ธ-ป-ป-ส" (ธรรมชาติ · ปฏิฐาน · ประวัติ · สังคม)</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box purple">
+          <strong style="color:var(--purple)">สูตรจำ 4 สำนัก:</strong> <span style="color:var(--gold2)">"ธ-ป-ป-ส"</span> = ธรรมชาติ · ปฏิฐานนิยม · ประวัติศาสตร์ · สังคมวิทยา
+        </div>
+        <table class="detail-table">
+          <thead><tr><th>สำนัก</th><th>หลักคิด</th><th>นักคิดสำคัญ</th><th>เชื่อมกับ</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--green)">① กฎหมายธรรมชาติ</strong><br>(Natural Law)</td>
+              <td>กฎหมายมีพื้นฐานอยู่บนศีลธรรมโดยธรรมชาติ ค้นพบด้วยเหตุผล สิทธิบางอย่างเป็นสิทธิโดยธรรมชาติ</td>
+              <td>Grotius, Locke, Rousseau</td>
+              <td>สิทธิมนุษยชน</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--blue)">② นิติปฏิฐานนิยม</strong><br>(Legal Positivism)</td>
+              <td>กฎหมายเป็นกฎเกณฑ์ที่มนุษย์สร้างขึ้น ไม่มีความเชื่อมโยงจำเป็นกับศีลธรรม ความถูกต้องขึ้นกับแหล่งที่มา</td>
+              <td>Austin, H.L.A. Hart, Kelsen</td>
+              <td>ระบบลายลักษณ์อักษร</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--orange)">③ ประวัติศาสตร์</strong><br>(Historical School)</td>
+              <td>"กฎหมายไม่ได้ถูกสร้างขึ้น แต่ถูกค้นพบ" กฎหมายเป็นผลผลิตของประวัติศาสตร์และจารีตประเพณีของชาติ</td>
+              <td>Friedrich Carl von Savigny</td>
+              <td>Common Law</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--teal)">④ สังคมวิทยา</strong><br>(Sociological)</td>
+              <td>กฎหมายเป็น "ปรากฏการณ์ทางสังคม" เน้น Law in Action มากกว่า Law in Books ใช้เป็น Social Engineering</td>
+              <td>Roscoe Pound, Eugen Ehrlich</td>
+              <td>กฎหมายสิ่งแวดล้อม</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(168,85,247,.15);color:var(--purple)">2.3</span>
+        <div>
+          <div class="cc-title">แนวคิดร่วมสมัย: ความยุติธรรมสิ่งแวดล้อมและสิทธิมนุษยชน</div>
+          <div class="cc-sub">Environmental Justice · Clean Air Rights · สิทธิชุมชน รธน. 2560</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <p><strong>สิทธิมนุษยชนด้านสิ่งแวดล้อม 2 ประเภท:</strong></p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">
+          <div class="highlight-box green">
+            <strong style="color:var(--green)">สิทธิเชิงเนื้อหา</strong><br>
+            <span style="font-size:.82rem;color:var(--dim2)">สิทธิในชีวิต, สุขภาพ, สิ่งแวดล้อมที่ดี</span>
+          </div>
+          <div class="highlight-box blue">
+            <strong style="color:var(--blue)">สิทธิเชิงกระบวนการ</strong><br>
+            <span style="font-size:.82rem;color:var(--dim2)">สิทธิเข้าถึงข้อมูล, มีส่วนร่วม, เข้าถึงความยุติธรรม</span>
+          </div>
+        </div>
+        <div class="highlight-box purple">
+          <strong style="color:var(--purple)">รธน. 2560 มาตรา 43 — สิทธิชุมชน 4 ด้าน:</strong><br>
+          <span style="font-size:.82rem;color:var(--dim2)">① อนุรักษ์วัฒนธรรม-ภูมิปัญญา ② จัดการทรัพยากรธรรมชาติ ③ เสนอแนะหน่วยงานรัฐ ④ จัดสวัสดิการชุมชน</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 3 ===== -->
+<div class="unit-section" id="sec-3">
+  <div class="unit-header" style="border-color:var(--u3)">
+    <div class="unit-icon">📚</div>
+    <div>
+      <div class="unit-title" style="color:var(--u3)">หน่วยที่ 3 — ที่มาและลำดับศักดิ์ของกฎหมาย</div>
+      <div class="unit-desc">11 แหล่งที่มา · ทฤษฎี Kelsen · การแบ่งประเภทกฎหมาย</div>
+    </div>
+  </div>
+  <div class="concepts">
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(59,130,246,.15);color:var(--blue)">3.1</span>
+        <div>
+          <div class="cc-title">แหล่งที่มาของกฎหมาย 11 ประการ</div>
+          <div class="cc-sub">จารีต → ศาสนา → รธน. → ประมวล → นิติบัญญัติ → บริหาร → ศาล → วิชาการ → สนธิสัญญา → ประชามติ → ความยุติธรรม</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--blue)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--blue)">① จารีตประเพณี</div>
+            <div style="font-size:.75rem;color:var(--dim2)">แบบแผนที่ปฏิบัติสืบต่อ มีองค์ประกอบ 4 ประการ</div>
+          </div>
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--purple)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--purple)">② ศาสนา</div>
+            <div style="font-size:.75rem;color:var(--dim2)">พุทธ (ศีล 5), คริสต์ (บัญญัติ 10), อิสลาม (ชะรีอะฮ์)</div>
+          </div>
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--gold)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--gold)">③ รัฐธรรมนูญ</div>
+            <div style="font-size:.75rem;color:var(--dim2)">กฎหมายสูงสุด ตรา 5 วิธี</div>
+          </div>
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--teal)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--teal)">④ ประมวลกฎหมาย</div>
+            <div style="font-size:.75rem;color:var(--dim2)">รวบรวมและจัดระบบ: ฮัมมูราบี, จัสติเนียน, ตราสามดวง</div>
+          </div>
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--green)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--green)">⑤ ฝ่ายนิติบัญญัติ</div>
+            <div style="font-size:.75rem;color:var(--dim2)">สำคัญสุดในรัฐสมัยใหม่ พ.ร.บ./พ.ร.บ.ประกอบรธน.</div>
+          </div>
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--orange)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--orange)">⑥ ฝ่ายบริหาร</div>
+            <div style="font-size:.75rem;color:var(--dim2)">พ.ร.ก., พ.ร.ฎ., กฎกระทรวง — ยืดหยุ่น รวดเร็ว</div>
+          </div>
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--red)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--red)">⑦ คำพิพากษาศาล</div>
+            <div style="font-size:.75rem;color:var(--dim2)">Common Law = กฎหมาย (Binding Precedent); Civil Law = แนวตีความ</div>
+          </div>
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--cyan)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--cyan)">⑧ นักวิชาการ</div>
+            <div style="font-size:.75rem;color:var(--dim2)">ไม่มีผลบังคับโดยตรง แต่มีอิทธิพลการตีความ</div>
+          </div>
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--indigo)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--indigo)">⑨ สนธิสัญญา</div>
+            <div style="font-size:.75rem;color:var(--dim2)">Pacta Sunt Servanda — รัฐต้องปฏิบัติตามพันธกรณี</div>
+          </div>
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--pink)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--pink)">⑩ ประชามติ</div>
+            <div style="font-size:.75rem;color:var(--dim2)">ความชอบธรรมจากเจตนารมณ์ประชาชนโดยตรง</div>
+          </div>
+          <div style="background:var(--card2);border-radius:8px;padding:10px;border-left:3px solid var(--yellow)">
+            <div style="font-size:.8rem;font-weight:700;color:var(--yellow)">⑪ หลักความยุติธรรม</div>
+            <div style="font-size:.75rem;color:var(--dim2)">เติมช่องว่างเมื่อกฎหมายลายลักษณ์อักษรไม่ครอบคลุม</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(59,130,246,.15);color:var(--blue)">3.2</span>
+        <div>
+          <div class="cc-title">ลำดับศักดิ์กฎหมายไทย (Kelsen Hierarchy)</div>
+          <div class="cc-sub">รัฐธรรมนูญ → พ.ร.บ./พ.ร.ก. → พ.ร.ฎ. → กฎกระทรวง → ท้องถิ่น</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box blue">
+          <strong style="color:var(--blue)">Hans Kelsen — Grundnorm (บรรทัดฐานสูงสุด):</strong> กฎหมายทุกระดับต้องได้รับความชอบธรรมจากกฎหมายระดับสูงกว่า
+        </div>
+        <div style="text-align:center;padding:10px 0">
+          <div style="display:inline-block;text-align:left">
+            <div style="background:rgba(240,192,64,.2);border:1px solid var(--gold);padding:6px 20px;border-radius:6px;margin-bottom:4px;text-align:center;font-weight:700;color:var(--gold)">🔝 รัฐธรรมนูญ (Grundnorm)</div>
+            <div style="background:rgba(59,130,246,.15);border:1px solid var(--blue);padding:5px 16px;border-radius:6px;margin:0 16px 4px;text-align:center;color:var(--blue)">พ.ร.บ. / ประมวลกฎหมาย / พ.ร.ก.</div>
+            <div style="background:rgba(34,197,94,.12);border:1px solid var(--green);padding:5px 16px;border-radius:6px;margin:0 32px 4px;text-align:center;color:var(--green)">พระราชกฤษฎีกา (พ.ร.ฎ.)</div>
+            <div style="background:rgba(249,115,22,.12);border:1px solid var(--orange);padding:5px 16px;border-radius:6px;margin:0 48px 4px;text-align:center;color:var(--orange)">กฎกระทรวง / ประกาศกระทรวง</div>
+            <div style="background:rgba(168,85,247,.12);border:1px solid var(--purple);padding:5px 16px;border-radius:6px;margin:0 64px;text-align:center;color:var(--purple)">ข้อบัญญัติท้องถิ่น</div>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--dim2);margin-top:8px">⚠️ กฎหมายลำดับต่ำกว่าต้องไม่ขัดหรือแย้งกับกฎหมายระดับสูงกว่า</p>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(59,130,246,.15);color:var(--blue)">3.3</span>
+        <div>
+          <div class="cc-title">การแบ่งประเภทกฎหมาย</div>
+          <div class="cc-sub">เกณฑ์ที่ 1: สารบัญญัติ/วิธีสบัญญัติ · เกณฑ์ที่ 2: มหาชน/เอกชน/ระหว่างประเทศ</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <table class="detail-table">
+          <thead><tr><th>ประเภท</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--gold)">สารบัญญัติ</strong><br>(Substantive Law)</td>
+              <td>กำหนดสิทธิ หน้าที่ ความผิด และโทษ</td>
+              <td>ป.อาญา, ป.แพ่งฯ, พ.ร.บ.คุ้มครองแรงงาน</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--blue)">วิธีสบัญญัติ</strong><br>(Procedural Law)</td>
+              <td>กำหนดวิธีการและขั้นตอนบังคับใช้สารบัญญัติ</td>
+              <td>ป.วิ.อาญา, ป.วิ.แพ่ง, พ.ร.บ.วิธีพิจารณาปกครอง</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--green)">มหาชน</strong><br>(Public Law)</td>
+              <td>รัฐ↔ประชาชน — ฝ่ายไม่เท่าเทียม รัฐมีอำนาจเหนือกว่า</td>
+              <td>รัฐธรรมนูญ, กฎหมายอาญา, กฎหมายภาษี</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--orange)">เอกชน</strong><br>(Private Law)</td>
+              <td>เอกชน↔เอกชน — คู่กรณีเท่าเทียมกัน</td>
+              <td>ป.แพ่งฯ, กฎหมายครอบครัว, กฎหมายมรดก</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--purple)">ระหว่างประเทศ</strong><br>(International Law)</td>
+              <td>รัฐ↔รัฐ / รัฐ↔องค์การระหว่างประเทศ แบ่ง 3 แผนก</td>
+              <td>คดีเมือง, คดีบุคคล, คดีอาญา</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 4 ===== -->
+<div class="unit-section" id="sec-4">
+  <div class="unit-header" style="border-color:var(--u4)">
+    <div class="unit-icon">⚙️</div>
+    <div>
+      <div class="unit-title" style="color:var(--u4)">หน่วยที่ 4 — การร่าง บัญญัติ บังคับใช้ และยกเลิกกฎหมาย</div>
+      <div class="unit-desc">วงจรชีวิตกฎหมาย · หลักนิติธรรม · Better Regulation</div>
+    </div>
+  </div>
+  <div class="concepts">
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(34,197,94,.15);color:var(--green)">4.1</span>
+        <div>
+          <div class="cc-title">การร่างกฎหมาย (Legislative Drafting)</div>
+          <div class="cc-sub">หลักนิติธรรม 5 ข้อ · 5 ขั้นตอน Thornton · Better Regulation</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box green">
+          <strong style="color:var(--green)">หลักนิติธรรมในการร่างกฎหมาย (Bingham):</strong> กฎหมายที่ดีต้องมีความชัดเจน เป็นธรรม เข้าถึงได้ บังคับใช้เท่าเทียม และคุ้มครองสิทธิ
+        </div>
+        <p><strong>5 ขั้นตอนการยกร่างกฎหมาย (Thornton):</strong></p>
+        <ol class="step-list">
+          <li>วิเคราะห์ความจำเป็นและกำหนดวัตถุประสงค์</li>
+          <li>ออกแบบวิธีแก้ปัญหาทางกฎหมาย</li>
+          <li>ร่างบทบัญญัติ (โครงสร้างและถ้อยคำ)</li>
+          <li>ตรวจทานและปรับปรุงร่าง</li>
+          <li>เข้าสู่กระบวนการพิจารณา</li>
+        </ol>
+        <p style="margin-top:8px"><strong>หลักการมีกฎหมายที่ดี (Better Regulation) 5 หลัก:</strong></p>
+        <div class="pill-row">
+          <span class="pill" style="border-color:var(--green);color:var(--green)">จำเป็นแท้จริง</span>
+          <span class="pill" style="border-color:var(--green);color:var(--green)">จำกัดสิทธิพอสมควร</span>
+          <span class="pill" style="border-color:var(--green);color:var(--green)">เหมาะสมกับบริบท</span>
+          <span class="pill" style="border-color:var(--green);color:var(--green)">กลไกรัฐพร้อม</span>
+          <span class="pill" style="border-color:var(--green);color:var(--green)">ทบทวนตามกรอบเวลา</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(34,197,94,.15);color:var(--green)">4.2</span>
+        <div>
+          <div class="cc-title">การบัญญัติกฎหมาย — ฝ่ายนิติบัญญัติและฝ่ายบริหาร</div>
+          <div class="cc-sub">พ.ร.บ. · พ.ร.ก. · พ.ร.ฎ. · กฎกระทรวง · มาตรา 26 รธน. 2560</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <table class="detail-table">
+          <thead><tr><th>ผู้บัญญัติ</th><th>ประเภทกฎหมาย</th><th>เงื่อนไขสำคัญ</th></tr></thead>
+          <tbody>
+            <tr>
+              <td rowspan="2"><strong style="color:var(--blue)">ฝ่ายนิติบัญญัติ</strong><br>(รัฐสภา)</td>
+              <td>พ.ร.บ.ประกอบรัฐธรรมนูญ</td>
+              <td rowspan="2">ต้องชอบด้วยรัฐธรรมนูญ มาตรา 26 รธน. 2560 — ห้ามจำกัดสิทธิเกินสมควร</td>
+            </tr>
+            <tr>
+              <td>พระราชบัญญัติ (พ.ร.บ.)</td>
+            </tr>
+            <tr>
+              <td rowspan="3"><strong style="color:var(--orange)">ฝ่ายบริหาร</strong><br>(คณะรัฐมนตรี)</td>
+              <td>พระราชกำหนด (พ.ร.ก.) — กรณีฉุกเฉิน</td>
+              <td rowspan="3">ต้องได้รับอำนาจตาม รธน. หรือ พ.ร.บ. กำหนดขอบเขตชัดเจน</td>
+            </tr>
+            <tr><td>พระราชกฤษฎีกา (พ.ร.ฎ.)</td></tr>
+            <tr><td>กฎกระทรวง / ประกาศกระทรวง</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(34,197,94,.15);color:var(--green)">4.3</span>
+        <div>
+          <div class="cc-title">การบังคับใช้กฎหมาย</div>
+          <div class="cc-sub">3 องค์ประกอบ · ปัญหาในทางปฏิบัติ · กลไกส่งเสริม</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box green">
+          <strong style="color:var(--green)">3 องค์ประกอบกระบวนการบังคับใช้:</strong><br>
+          ① กฎหมายบัญญัติถึงอำนาจหน้าที่ → ② มีผู้ใช้อำนาจตามกฎหมาย → ③ มีหลักเกณฑ์การใช้อำนาจ
+        </div>
+        <p><strong>ปัญหาที่พบ:</strong> ไม่คุ้มค่าทรัพยากร · กระทบสิทธิมนุษยชน · ล่าช้า · ไม่มีประสิทธิภาพ</p>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(34,197,94,.15);color:var(--green)">4.4</span>
+        <div>
+          <div class="cc-title">การยกเลิกกฎหมาย</div>
+          <div class="cc-sub">4 วิธี · โดยชัดแจ้ง vs โดยปริยาย</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box green">
+          <strong style="color:var(--green)">การยกเลิก 4 วิธี:</strong>
+          <ol style="margin-top:6px;padding-left:16px;font-size:.85rem">
+            <li>บัญญัติในกฎหมายใหม่ให้ยกเลิกฉบับเดิม (โดยชัดแจ้ง)</li>
+            <li>กฎหมายใหม่ขัดแย้งกับกฎหมายเดิม (โดยปริยาย)</li>
+            <li>หมดระยะเวลาบังคับใช้ (กฎหมายชั่วคราว)</li>
+            <li>เงื่อนไขหรือเหตุการณ์ที่กฎหมายกำหนดสิ้นสุด</li>
+          </ol>
+        </div>
+        <p style="font-size:.82rem;color:var(--dim2)">รูปแบบ: <strong>โดยชัดแจ้ง</strong> (ระบุยกเลิก ม.xxx) vs <strong>โดยปริยาย</strong> (กฎหมายใหม่ขัดกัน)</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 5 ===== -->
+<div class="unit-section" id="sec-5">
+  <div class="unit-header" style="border-color:var(--u5)">
+    <div class="unit-icon">🔍</div>
+    <div>
+      <div class="unit-title" style="color:var(--u5)">หน่วยที่ 5 — การใช้ ตีความ และอุดช่องว่างกฎหมาย</div>
+      <div class="unit-desc">นิติวิธี (Juristic Method) · การตีความ 2 หลัก · อุดช่องว่าง 3 วิธี</div>
+    </div>
+  </div>
+  <div class="concepts">
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(249,115,22,.15);color:var(--orange)">5.1</span>
+        <div>
+          <div class="cc-title">การใช้กฎหมาย (Application of Law) — 4 ขั้นตอน</div>
+          <div class="cc-sub">≠ การบังคับใช้ · นิติวิธี · 3 กลุ่มผู้ใช้กฎหมาย</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box orange">
+          <strong style="color:var(--orange)">การใช้กฎหมาย ≠ การบังคับใช้กฎหมาย</strong><br>
+          <span style="font-size:.83rem;color:var(--dim2)">การใช้กฎหมาย = นิติวิธี (ปรับข้อเท็จจริงกับกฎหมาย) | การบังคับใช้ = กระบวนการรัฐบังคับ</span>
+        </div>
+        <p><strong>4 ขั้นตอน (รศ.สมยศ เชื้อไทย):</strong></p>
+        <ol class="step-list">
+          <li>ค้นหาบทบัญญัติกฎหมายที่เกี่ยวข้อง</li>
+          <li>ค้นหาข้อเท็จจริงที่เกิดขึ้น</li>
+          <li>ปรับบทกฎหมายเข้ากับข้อเท็จจริง</li>
+          <li>สรุปผลทางกฎหมาย</li>
+        </ol>
+        <p><strong>3 กลุ่มผู้ใช้กฎหมาย:</strong> ผู้พิพากษา · อัยการ/ทนาย · ประชาชน</p>
+        <div class="highlight-box orange">
+          <strong>ขอบเขตการบังคับใช้ 3 มิติ:</strong> มิติเวลา (เมื่อใด) · มิติบุคคล (ใคร) · มิติพื้นที่ (ที่ไหน)
+        </div>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(249,115,22,.15);color:var(--orange)">5.2</span>
+        <div>
+          <div class="cc-title">การตีความกฎหมาย (Interpretation) — 2 หลักการ</div>
+          <div class="cc-sub">ตัวอักษร vs เจตนารมณ์ · เจตนารมณ์สำคัญกว่า</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box orange">
+          <strong style="color:var(--orange)">นิยาม:</strong> การตีความ = การค้นหา/อธิบายความหมายถ้อยคำในตัวบทกฎหมาย ด้วยเหตุผลตามตรรกวิทยาและสามัญสำนึก <strong>(≠ การแปลความ)</strong>
+        </div>
+        <table class="detail-table">
+          <thead><tr><th>หลักการตีความ</th><th>วิธีการ</th><th>ใช้เมื่อ</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--gold)">① ตีความตามตัวอักษร</strong><br>(Literal Interpretation)</td>
+              <td>ความหมายตามพจนานุกรม, ถ้อยคำในบริบทประโยค, เชื่อมโยงมาตราอื่น</td>
+              <td>เมื่อถ้อยคำมีความหมายชัดเจน</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--blue)">② ตีความตามเจตนารมณ์</strong><br>(Purposive Interpretation)</td>
+              <td>ชื่อกฎหมาย, คำปรารภ, หมายเหตุท้ายกฎหมาย, บันทึกการประชุม</td>
+              <td>เมื่อตัวอักษรยังไม่ชัดเจนหรือขัดแย้งกัน</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="highlight-box orange">
+          ⚠️ หากตัวอักษร vs เจตนารมณ์ขัดแย้งกัน → <strong>ให้ถือเจตนารมณ์เป็นหลัก</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(249,115,22,.15);color:var(--orange)">5.3</span>
+        <div>
+          <div class="cc-title">การอุดช่องว่างกฎหมาย — 3 วิธีหลัก</div>
+          <div class="cc-sub">ปัญหาของ Civil Law · เทียบเคียง · จารีต · หลักทั่วไป</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box orange">
+          <strong style="color:var(--orange)">ช่องว่างของกฎหมาย</strong> เกิดเมื่อ: ตีความกฎหมายลายลักษณ์อักษรอย่างเต็มที่แล้ว แต่ยังไม่มีบทกฎหมายใดปรับเข้ากับข้อเท็จจริงได้
+        </div>
+        <p><strong>3 วิธีอุดช่องว่าง:</strong></p>
+        <div style="display:grid;gap:10px;margin-top:10px">
+          <div class="highlight-box">
+            <strong style="color:var(--gold)">① เทียบเคียงกับกฎหมายใกล้เคียงอย่างยิ่ง (Analogy)</strong><br>
+            <span style="font-size:.82rem;color:var(--dim2)">นำกฎหมายที่ใกล้เคียงที่สุดมาปรับใช้ — ใช้บ่อยที่สุด</span>
+          </div>
+          <div class="highlight-box blue">
+            <strong style="color:var(--blue)">② กฎหมายจารีตประเพณี</strong><br>
+            <span style="font-size:.82rem;color:var(--dim2)">ใช้แบบแผนที่ประชาชนยอมรับปฏิบัติสืบต่อกัน</span>
+          </div>
+          <div class="highlight-box purple">
+            <strong style="color:var(--purple)">③ หลักกฎหมายทั่วไป (General Principles of Law)</strong><br>
+            <span style="font-size:.82rem;color:var(--dim2)">หลักสุจริต, หลักความเสมอภาค, หลักป้องกันตัวเอง ฯลฯ</span>
+          </div>
+        </div>
+        <p style="font-size:.82rem;color:var(--dim2);margin-top:8px">⚠️ การอุดช่องว่างต้องไม่ขัดหรือแย้งกับรัฐธรรมนูญ</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 6 ===== -->
+<div class="unit-section" id="sec-6">
+  <div class="unit-header" style="border-color:var(--u6)">
+    <div class="unit-icon">💡</div>
+    <div>
+      <div class="unit-title" style="color:var(--u6)">หน่วยที่ 6 — การใช้เหตุผลทางกฎหมาย</div>
+      <div class="unit-desc">เหตุผลก่อนบัญญัติ · เหตุผลต่อสู้คดี · นิรนัย-อุปนัย-เทียบเคียง</div>
+    </div>
+  </div>
+  <div class="concepts">
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(20,184,166,.15);color:var(--teal)">6.1</span>
+        <div>
+          <div class="cc-title">เหตุผลในการบัญญัติกฎหมาย</div>
+          <div class="cc-sub">4 ด้านเหตุผล · นโยบาย 13 ด้าน รธน. 2560 · พันธกรณีระหว่างประเทศ</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box teal">
+          <strong style="color:var(--teal)">"เหตุผลคือวิญญาณของกฎหมาย"</strong> — เมื่อเหตุผลของกฎหมายบทใดเปลี่ยนแปลงไป กฎหมายบทนั้นย่อมเปลี่ยนแปลงตามไปด้วย
+        </div>
+        <p><strong>4 ด้านเหตุผลก่อนบัญญัติ:</strong></p>
+        <div class="pill-row">
+          <span class="pill" style="border-color:var(--teal);color:var(--teal)">① ความจำเป็น/ผลกระทบ</span>
+          <span class="pill" style="border-color:var(--teal);color:var(--teal)">② นโยบายของรัฐ (13 ด้าน)</span>
+          <span class="pill" style="border-color:var(--teal);color:var(--teal)">③ พันธกรณีระหว่างประเทศ</span>
+          <span class="pill" style="border-color:var(--teal);color:var(--teal)">④ หลักเกณฑ์ดุลพินิจเจ้าหน้าที่</span>
+        </div>
+        <p style="margin-top:8px"><strong>ผลกระทบที่ต้องพิจารณา:</strong> จำกัดสิทธิ · สร้างภาระ · ต้นทุนรัฐ · ผลต่อเศรษฐกิจ-สังคม-สิ่งแวดล้อม</p>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(20,184,166,.15);color:var(--teal)">6.2</span>
+        <div>
+          <div class="cc-title">เหตุผลในการต่อสู้คดี</div>
+          <div class="cc-sub">3 องค์ประกอบ · หลักเขียนคำฟ้อง · ใคร-ทำอะไร-ที่ไหน-อย่างไร</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box teal">
+          <strong style="color:var(--teal)">3 องค์ประกอบการให้เหตุผลทางข้อเท็จจริง:</strong><br>
+          ① ข้ออ้าง → ② เหตุผลของข้ออ้าง → ③ การขัดด้วยเหตุและผล
+        </div>
+        <p><strong>หลักเขียนคำฟ้อง:</strong> บรรยายให้ครบ <strong>ใคร · ทำอะไร · ที่ไหน · เมื่อไร · อย่างไร</strong> ให้ครบองค์ประกอบความผิด</p>
+        <p><strong>ข้อควรระวัง:</strong> การบรรยายฟ้องที่ขัดกันย่อมเป็นฟ้องเคลือบคลุม</p>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(20,184,166,.15);color:var(--teal)">6.3</span>
+        <div>
+          <div class="cc-title">3 วิธีการให้เหตุผลทางตรรกศาสตร์</div>
+          <div class="cc-sub">นิรนัย (Civil Law) · อุปนัย (Common Law) · เทียบเคียง (อุดช่องว่าง)</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <table class="detail-table">
+          <thead><tr><th>วิธี</th><th>หลักการ</th><th>ระบบที่นิยม</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--blue)">① นิรนัย</strong><br>(Deduction)</td>
+              <td>หลักทั่วไป → ปรับกับข้อเท็จจริง → ผลลัพธ์<br><em>บทอ้าง + ข้อเท็จ = บทสรุป</em></td>
+              <td>Civil Law (ลายลักษณ์อักษร)</td>
+              <td>ม.420 ป.แพ่ง → จำเลยทำให้เสียหาย → ต้องชดใช้</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--green)">② อุปนัย</strong><br>(Induction)</td>
+              <td>กรณีย่อยๆ → สร้างหลักการทั่วไป สะสมเป็นบรรทัดฐาน</td>
+              <td>Common Law (จารีตประเพณี)</td>
+              <td>คำพิพากษาหลายคดี → สร้าง Precedent ใหม่</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--orange)">③ เทียบเคียง</strong><br>(Analogy)</td>
+              <td>"ความเหมือนกัน" — ข้อเท็จจริงอย่างเดียวกันควรได้รับผลเดียวกัน</td>
+              <td>ใช้ทั้ง 2 ระบบ โดยเฉพาะอุดช่องว่าง</td>
+              <td>กฎหมายไม่มีบทบัญญัติ → นำกฎหมายใกล้เคียงมาปรับใช้</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== UNIT 7 ===== -->
+<div class="unit-section" id="sec-7">
+  <div class="unit-header" style="border-color:var(--u7)">
+    <div class="unit-icon">⚖️</div>
+    <div>
+      <div class="unit-title" style="color:var(--u7)">หน่วยที่ 7 — กระบวนการยุติธรรม</div>
+      <div class="unit-desc">กระแสหลัก vs ทางเลือก · ADR 3 รูปแบบ · แพ่ง-อาญา-ปกครอง</div>
+    </div>
+  </div>
+  <div class="concepts">
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(239,68,68,.15);color:var(--red)">7.1</span>
+        <div>
+          <div class="cc-title">แนวคิดและวิวัฒนาการกระบวนการยุติธรรม</div>
+          <div class="cc-sub">ความหมาย · ระบบกล่าวหา vs ระบบไต่สวน</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box red">
+          <strong style="color:var(--red)">นิยาม:</strong> กระบวนการยุติธรรม = ขั้นตอนและวิธีดำเนินการในการบังคับให้เป็นไปตามกฎหมาย เพื่อ<strong>อำนวยความยุติธรรม คุ้มครองสิทธิและเสรีภาพ</strong>ของบุคคล
+        </div>
+        <table class="detail-table">
+          <thead><tr><th>ระบบ</th><th>ลักษณะ</th><th>ใช้ใน</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--blue)">ระบบกล่าวหา</strong><br>(Accusatorial)</td>
+              <td>โจทก์เป็นผู้ฟ้องและนำสืบ ศาลวินิจฉัยตามพยานหลักฐาน</td>
+              <td>คดีแพ่ง + คดีอาญา (ไทย)</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--orange)">ระบบไต่สวน</strong><br>(Inquisitorial)</td>
+              <td>ศาลมีบทบาทแสวงหาข้อเท็จจริงเอง</td>
+              <td>คดีปกครอง (ไทย)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(239,68,68,.15);color:var(--red)">7.2</span>
+        <div>
+          <div class="cc-title">กระบวนการยุติธรรมกระแสหลัก vs ทางเลือก</div>
+          <div class="cc-sub">Adversarial vs ADR · Retributive vs Restorative Justice</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <table class="detail-table">
+          <thead><tr><th>ประเภท</th><th>ลักษณะ</th><th>ข้อดี</th><th>ปัญหา</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:var(--red)">กระแสหลัก</strong><br>(Mainstream)</td>
+              <td>ผ่านศาลรัฐ ยึดหลัก Retributive Justice (ลงโทษ/ชดเชย)</td>
+              <td>สร้างความแน่นอนทางกฎหมาย มีกลไกบังคับ</td>
+              <td>ใช้เวลานาน ค่าใช้จ่ายสูง คดีล้นศาล ไม่เท่าเทียม</td>
+            </tr>
+            <tr>
+              <td><strong style="color:var(--green)">ทางเลือก</strong><br>(Alternative)</td>
+              <td>ADR + Restorative Justice ยึดหลักสมานฉันท์</td>
+              <td>รวดเร็ว ลดค่าใช้จ่าย ยืดหยุ่น รักษาความสัมพันธ์</td>
+              <td>อาจไม่มีผลบังคับเหมือนคำพิพากษาศาล</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="highlight-box red" style="margin-top:10px">
+          <strong style="color:var(--red)">ADR 3 รูปแบบ:</strong><br>
+          <span style="font-size:.83rem;color:var(--dim2)">① การเจรจา (Negotiation) — คู่พิพาทตกลงกันเอง<br>② การไกล่เกลี่ย (Mediation) — มีคนกลางช่วย<br>③ อนุญาโตตุลาการ (Arbitration) — อนุญาโตฯ ชี้ขาด มีผลผูกพัน</span>
+        </div>
+        <div class="highlight-box green" style="margin-top:8px">
+          <strong style="color:var(--green)">Restorative Justice 3 รูปแบบ:</strong><br>
+          <span style="font-size:.83rem;color:var(--dim2)">① การประชุมกลุ่มครอบครัว ② วงพูดคุยของชุมชน ③ การไกล่เกลี่ยระหว่างเหยื่อกับผู้กระทำ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(239,68,68,.15);color:var(--red)">7.3</span>
+        <div>
+          <div class="cc-title">กระบวนการยุติธรรมทางแพ่ง</div>
+          <div class="cc-sub">ป.วิ.พ. · โจทก์-จำเลย · 5 ขั้นตอน</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="pill-row">
+          <span class="pill" style="border-color:var(--blue);color:var(--blue)">เตรียมก่อนฟ้อง</span>
+          <span style="color:var(--dim)">→</span>
+          <span class="pill" style="border-color:var(--blue);color:var(--blue)">ยื่นฟ้อง+ส่งหมาย</span>
+          <span style="color:var(--dim)">→</span>
+          <span class="pill" style="border-color:var(--blue);color:var(--blue)">พิจารณาในศาล</span>
+          <span style="color:var(--dim)">→</span>
+          <span class="pill" style="border-color:var(--blue);color:var(--blue)">อุทธรณ์/ฎีกา</span>
+          <span style="color:var(--dim)">→</span>
+          <span class="pill" style="border-color:var(--blue);color:var(--blue)">บังคับคดี</span>
+        </div>
+        <p style="margin-top:8px;font-size:.85rem"><strong>ผู้เกี่ยวข้อง:</strong> คู่ความ (โจทก์+จำเลย), ทนายความ, ศาลยุติธรรม, <strong>กรมบังคับคดี</strong></p>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(239,68,68,.15);color:var(--red)">7.4</span>
+        <div>
+          <div class="cc-title">กระบวนการยุติธรรมทางอาญา</div>
+          <div class="cc-sub">4 องค์กร · โทษ 5 ประเภท · 5 ขั้นตอน</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box red">
+          <strong style="color:var(--red)">4 องค์กรหลักในกระบวนการยุติธรรมทางอาญา:</strong><br>
+          🚔 <strong>ตำรวจ</strong> → 👨‍⚖️ <strong>อัยการ</strong> → ⚖️ <strong>ศาล</strong> → 🏛️ <strong>ราชทัณฑ์</strong>
+        </div>
+        <ol class="step-list" style="margin-top:10px">
+          <li>ผู้เสียหาย<strong>ร้องทุกข์</strong>ต่อตำรวจ</li>
+          <li>ตำรวจ<strong>สืบสวนสอบสวน</strong> รวบรวมพยานหลักฐาน → ส่งอัยการ</li>
+          <li>อัยการ<strong>ฟ้องคดี</strong>ต่อศาล (หรือผู้เสียหายฟ้องเอง)</li>
+          <li>ศาล<strong>พิจารณาคดี</strong> พิพากษา (ยกฟ้อง หรือลงโทษ 5 ประเภท)</li>
+          <li>ราชทัณฑ์<strong>บังคับโทษ</strong> ตามคำพิพากษา</li>
+        </ol>
+        <div class="pill-row" style="margin-top:6px">
+          <span style="font-size:.8rem;color:var(--dim2)">โทษ 5 ประเภท:</span>
+          <span class="pill" style="border-color:var(--red);color:var(--red)">ประหารชีวิต</span>
+          <span class="pill" style="border-color:var(--orange);color:var(--orange)">จำคุก</span>
+          <span class="pill" style="border-color:var(--yellow);color:var(--yellow)">กักขัง</span>
+          <span class="pill" style="border-color:var(--blue);color:var(--blue)">ปรับ</span>
+          <span class="pill" style="border-color:var(--green);color:var(--green)">ริบทรัพย์สิน</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(239,68,68,.15);color:var(--red)">7.5</span>
+        <div>
+          <div class="cc-title">กระบวนการยุติธรรมทางปกครอง</div>
+          <div class="cc-sub">ศาลปกครอง 2 ชั้น · ระบบไต่สวน · 5 ขั้นตอน · อุทธรณ์ 30 วัน</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box red">
+          <strong>คดีปกครอง:</strong> ข้อพิพาทระหว่าง<strong>หน่วยงานทางปกครอง/เจ้าหน้าที่รัฐ ↔ เอกชน</strong> หรือหน่วยงานรัฐด้วยกันเอง
+        </div>
+        <p><strong>ศาลปกครอง 2 ชั้น:</strong> ศาลปกครองชั้นต้น → ศาลปกครองสูงสุด (อุทธรณ์ <strong>ภายใน 30 วัน</strong>)</p>
+        <div class="pill-row" style="margin-top:8px">
+          <span class="pill" style="border-color:var(--orange);color:var(--orange)">① แสวงหาข้อเท็จจริง</span>
+          <span style="color:var(--dim)">→</span>
+          <span class="pill" style="border-color:var(--orange);color:var(--orange)">② นั่งพิจารณา</span>
+          <span style="color:var(--dim)">→</span>
+          <span class="pill" style="border-color:var(--orange);color:var(--orange)">③ พิพากษา</span>
+          <span style="color:var(--dim)">→</span>
+          <span class="pill" style="border-color:var(--orange);color:var(--orange)">④ อุทธรณ์</span>
+          <span style="color:var(--dim)">→</span>
+          <span class="pill" style="border-color:var(--orange);color:var(--orange)">⑤ บังคับคดี</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-head" onclick="toggleCC(this)">
+        <span class="cc-num" style="background:rgba(239,68,68,.15);color:var(--red)">7.6</span>
+        <div>
+          <div class="cc-title">การเข้าถึงกระบวนการยุติธรรม (Access to Justice)</div>
+          <div class="cc-sub">UDHR · ICCPR · SDGs เป้าหมาย 16 · รธน. 2560</div>
+        </div>
+        <span class="cc-chev">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="highlight-box red">
+          <strong style="color:var(--red)">Access to Justice</strong> = สิทธิขั้นพื้นฐานของมนุษย์ในการเข้าถึงกระบวนการยุติธรรม<strong>ด้วยความยุติธรรม โดยไม่เสียเปรียบ</strong>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+          <div class="highlight-box" style="background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.25)">
+            <strong style="color:var(--green);font-size:.8rem">กฎหมายระหว่างประเทศ</strong><br>
+            <span style="font-size:.78rem;color:var(--dim2)">UDHR ม.10 · ICCPR (ไทยเข้าร่วม 2539) · SDGs เป้าหมาย 16</span>
+          </div>
+          <div class="highlight-box" style="background:rgba(59,130,246,.07);border-color:rgba(59,130,246,.25)">
+            <strong style="color:var(--blue);font-size:.8rem">รัฐธรรมนูญไทย 2560</strong><br>
+            <span style="font-size:.78rem;color:var(--dim2)">รับรองสิทธิในกระบวนการยุติธรรม ความเสมอภาค สิทธิทนายความ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeBg(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badge" id="mBadge"></div>
+        <div class="modal-title" id="mTitle"></div>
+        <div class="modal-sub" id="mSub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<script>
+function showUnit(u){
+  document.querySelectorAll('.unit-section').forEach(s=>s.classList.remove('show'));
+  document.getElementById('sec-'+u).classList.add('show');
+  document.querySelectorAll('.up').forEach(p=>{
+    p.classList.toggle('active', p.dataset.u===u);
+    if(p.dataset.u===u) p.style.background='rgba(255,255,255,.07)';
+    else p.style.background='';
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleCC(head){
+  const body=head.nextElementSibling;
+  const chev=head.querySelector('.cc-chev');
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  if(chev) chev.style.transform=isOpen?'':'rotate(180deg)';
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeBg(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
